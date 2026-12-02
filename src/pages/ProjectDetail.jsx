@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { projects, openLink } from '../data.js'
 import { usePageTitle } from '../hooks.js'
+import VideoModal from '../components/VideoModal.jsx'
 
-var typeNames = { web: 'Web', uiux: 'UI/UX', devops: 'DevOps' }
+var typeNames = { web: 'Web', uiux: 'UI/UX', devops: 'DevOps', robotics: 'Robotics' }
 
 // 1 -> "01"
 function pad(n) {
@@ -18,6 +19,8 @@ function ProjectBody({ id, showMessage }) {
   var p = projects[id - 1]
   var hero = useRef(null)
   var bar = useRef(null)
+  // the video pop-up: closed, or open with the spot you clicked
+  var [player, setPlayer] = useState(null)
   usePageTitle(p.title + ' - Lin Htut Win Alvin')
 
   // previous and next project
@@ -61,6 +64,18 @@ function ProjectBody({ id, showMessage }) {
     } else {
       openLink('repo', showMessage)
     }
+  }
+
+  // open the video; the pop-up grows out of the spot you clicked
+  function openVideo(e) {
+    var x = window.innerWidth / 2
+    var y = window.innerHeight / 2
+    if (e && e.currentTarget) {
+      var box = e.currentTarget.getBoundingClientRect()
+      x = box.left + box.width / 2
+      y = box.top + box.height / 2
+    }
+    setPlayer({ x: Math.round(x), y: Math.round(y) })
   }
 
   // the tools, as small chips
@@ -117,19 +132,24 @@ function ProjectBody({ id, showMessage }) {
 
           <div className="buttons">
             <button className="btn" onClick={openRepo}>GitHub repo</button>
-            <button className="btn btn-line" onClick={function () { openLink('demo', showMessage) }}>Live demo</button>
+            <button className="btn-watch" onClick={openVideo} data-cursor="PLAY">
+              <span className="bw-icon"><i></i></span>
+              <span className="bw-text"><b>Watch the demo</b><small>{p.video ? 'Play the video' : 'Video coming soon'}</small></span>
+            </button>
           </div>
         </div>
 
-        <div className="pdx-stage" aria-hidden="true">
-          <div className="pdx-disc">
+        <div className="pdx-stage">
+          <button className="pdx-disc" onClick={openVideo} data-cursor="PLAY" aria-label={'Watch the ' + p.title + ' demo video'}>
             <span className={'disc-face pdx-face ' + p.color + (p.cover ? ' has-cover' : '')} style={p.cover ? { backgroundImage: 'url(' + p.cover + ')' } : null}></span>
             <span className="disc-hole"></span>
+            <span className="pdx-play"><i></i></span>
             <span className="pdx-label">{p.code}</span>
-            <svg className="ring" viewBox="0 0 100 100">
+            <svg className="ring" viewBox="0 0 100 100" aria-hidden="true">
               <path pathLength="1" d="M52 3 C80 1 98 22 97 50 C96 79 74 98 47 97 C20 96 3 76 4 49 C5 22 26 5 54 4 C60 3.5 64 4 67 6" />
             </svg>
-          </div>
+          </button>
+          <span className="pdx-hint" aria-hidden="true">▶ click the disc to watch</span>
         </div>
 
         <span className="pdx-scroll">scroll ↓</span>
@@ -168,6 +188,8 @@ function ProjectBody({ id, showMessage }) {
         </Link>
         <Link className="pdx-prev" to={'/projects/' + prev.id}>← previous: {prev.title}</Link>
       </section>
+
+      {player ? <VideoModal project={p} from={player} onClose={function () { setPlayer(null) }} /> : null}
     </main>
   )
 }

@@ -5,7 +5,7 @@ import AchievementSpiral from '../components/AchievementSpiral.jsx'
 import AchievementLayer from '../components/AchievementLayer.jsx'
 
 // the card colours, used in turn
-var colorList = ['c1', 'c3', 'c2', 'c4', 'c5']
+var colorList = ['c1', 'c3', 'c2', 'c4', 'c5', 'c6']
 
 // Makes one list from "moments" (things I did) and "certs" (credentials), both in data.js.
 // Add to either list and it shows up here.

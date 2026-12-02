@@ -51,7 +51,7 @@ function AchievementSpiral({ items, paused, onOpen }) {
     var frame = 0
     var lastFocus = 0
     var lastPos = 0
-    var cruise = 0.007           // the slow turning when you do nothing
+    var cruise = 0.004           // the slow turning when you do nothing
     if (reduceMotion) { cruise = 0 }
 
     // places every card on the spiral for the current position

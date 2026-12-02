@@ -19,6 +19,19 @@ var rpPhotos = [
   { src: '/images/rp-notifications.jpg', alt: 'The student notifications page listing approvals, rejections and overdue fine alerts', caption: 'Student notifications: approvals, rejections and overdue alerts' }
 ]
 
+// Trident-X 2026 photos (files are in public/images). Shown on the Trident-X project page.
+var robotxPhotos = [
+  { src: '/images/robotx-pool.jpg', alt: 'Five people putting up a grey water pool frame outside a school building', caption: 'Setting up the water pool where we trained the robot ship' },
+  { src: '/images/robotx-setup.jpg', alt: 'Three people at a table with the robot ship parts laid out', caption: 'Getting the robot ship ready for training' },
+  { src: '/images/robotx-arch.jpg', alt: 'Four of us standing under The 2026 Maritime RobotX Challenge arch at Marina Bay', caption: 'Arriving at The Promontory @ Marina Bay, where Trident-X ran alongside RobotX' },
+  { src: '/images/robotx-build.jpg', alt: 'My team gathered around the blue robot ship with a laptop and a game controller', caption: 'Checking the robot ship and the code together at our booth' },
+  { src: '/images/robotx-controller.jpg', alt: 'My team looking at a laptop and holding a game controller while a man in a white shirt films with a small camera', caption: 'Testing the remote control at the event' },
+  { src: '/images/robotx-certificates.jpg', alt: 'My team holding Trident-X Certificates of Participation with a man in a white shirt standing in the middle', caption: 'Our team with our Trident-X Certificates of Participation' }
+]
+
+// To add a demo video to a project, fill in its  video:  line. Use either
+//   a file in public/videos, like  '/videos/brainhack.mp4'
+//   or a YouTube link, like  'https://youtu.be/xxxxxxxxxxx'
 export var projects = [
   {
     id: 1,
@@ -26,6 +39,7 @@ export var projects = [
     title: 'Study Log',
     type: 'web',
     color: 'c1',
+    video: '',
     summary: 'A dashboard for logging study sessions, setting weekly goals and seeing how much I really studied.',
     role: 'Full-stack developer',
     status: 'Complete',
@@ -45,6 +59,7 @@ export var projects = [
     title: 'GreenCommute',
     type: 'web',
     color: 'c2',
+    video: '',
     summary: 'A calculator that shows how much carbon your daily commute makes, and what a greener choice would save.',
     role: 'Front-end and UX',
     status: 'Complete',
@@ -64,6 +79,7 @@ export var projects = [
     title: 'Car Rental System',
     type: 'web',
     color: 'c3',
+    video: '',
     summary: 'A rental website where customers can find cars, check dates and manage their bookings.',
     role: 'Full-stack developer',
     status: 'In progress',
@@ -83,6 +99,7 @@ export var projects = [
     title: 'BrainHack',
     type: 'uiux',
     color: 'c4',
+    video: '',
     cover: '/images/brainhack-cover.jpg',
     summary: 'A hackathon idea that my team turned into a clickable prototype and pitched. We placed first runner-up in 2026.',
     role: 'UI/UX designer',
@@ -105,6 +122,7 @@ export var projects = [
     title: 'RP Resource Centre',
     type: 'devops',
     color: 'c5',
+    video: '',
     cover: '/images/rp-cover.jpg',
     summary: 'A team laptop-loan system for RP students and admins, with email alerts, automated tests and automatic deployment to AWS.',
     role: 'Automation and Ansible (team of 6)',
@@ -121,6 +139,30 @@ export var projects = [
     ],
     outcome: 'The app runs in Docker on AWS, is checked by 42 automated tests, and deploys by itself whenever the team updates the main branch.',
     photos: rpPhotos
+  },
+  {
+    id: 6,
+    code: 'Trident-X',
+    title: 'Trident-X',
+    type: 'robotics',
+    color: 'c6',
+    video: '/videos/robot-x-demo.mp4',
+    cover: '/images/robotx-cover.jpg',
+    summary: 'Our team took part in Trident-X 2026, a maritime robotics challenge in Singapore, with the Merlin robot ship that we remote controlled with Python code. I was the driver and helped write the code.',
+    role: 'Driver and code helper',
+    status: 'Complete',
+    tools: ['Python', 'Robotics', 'Teamwork'],
+    overview: 'Trident-X 2026 is a new maritime robotics challenge for Singapore students, run by the Republic of Singapore Navy, MINDEF and the Singapore Maritime Foundation. Teams use a robot boat to complete missions that copy real situations at sea. My team used the Merlin robot ship and wrote Python code to remote control it. I was the driver and helped write the code.',
+    process: [
+      'Joined a team to take part in Trident-X 2026 with the Merlin robot ship.',
+      'Helped write the Python code that remote controls the robot ship.',
+      'Set up a water pool at school so we could train and test the robot ship on the water.',
+      'Practised driving the robot ship by remote control, as our team\'s driver.',
+      'Took the robot ship to the challenge at The Promontory @ Marina Bay, set up at our booth and checked the boat and the code together.',
+      'Finished the challenge and received a Certificate of Participation with my teammates.'
+    ],
+    outcome: 'We did not make the finals, but we took part and earned a Certificate of Participation. Training in a pool we set up ourselves showed me how much testing and teamwork a robot needs.',
+    photos: robotxPhotos
   }
 ];
 
@@ -182,6 +224,13 @@ export var moments = [
     text: 'My team placed first runner-up at BrainHack 2026. We turned one idea into a pitch-ready prototype in a short time, and I worked on the user flow and the screens in Figma.',
     // photos for this moment (shared with the BrainHack project page)
     photos: brainhackPhotos
+  },
+  {
+    top: 'Trident-X', bottom: '2026',
+    title: 'Trident-X 2026: Certificate of Participation',
+    text: 'My team took part in Trident-X 2026, a maritime robotics challenge for Singapore students, with the Merlin robot ship. I was the driver and helped write the Python code that remote controls it. We did not make the finals, but we earned a Certificate of Participation.',
+    // the same photos as the Trident-X project page, with the certificates first (the first photo is the cover)
+    photos: [robotxPhotos[5], robotxPhotos[2], robotxPhotos[0], robotxPhotos[1], robotxPhotos[3], robotxPhotos[4]]
   },
   {
     top: 'Full', bottom: 'stack',

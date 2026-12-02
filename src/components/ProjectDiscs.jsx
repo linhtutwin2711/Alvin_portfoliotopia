@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { Link, useNavigate } from 'react-router-dom'
 import { pushJourney } from '../journey.js'
 
-var typeNames = { web: 'Web', uiux: 'UI/UX', devops: 'DevOps' }
+var typeNames = { web: 'Web', uiux: 'UI/UX', devops: 'DevOps', robotics: 'Robotics' }
 
 // keep a number between 0 and the last disc
 function clamp(n, max) {
