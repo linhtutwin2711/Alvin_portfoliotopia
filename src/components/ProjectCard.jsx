@@ -8,8 +8,8 @@ function ProjectCard({ p }) {
   }
 
   return (
-    <Link className="card fade" to={'/projects/' + p.id}>
-      <div className={'thumb ' + p.color}><span>{p.code}</span></div>
+    <Link className="card fade" to={'/projects/' + p.id} data-cursor="VIEW">
+      <div className={'thumb reveal-mask ' + p.color}><span>{p.code}</span></div>
       <div className="card-body">
         <h3>{p.title}</h3>
         <p>{p.summary}</p>

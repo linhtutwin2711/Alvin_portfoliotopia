@@ -1,27 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
-import { reduceMotion } from '../utils.js'
+import { bootDone } from '../utils.js'
 
 var messages = ['LOADING PLAYER 1...', 'LOADING SKILLS...', 'LOADING PROJECTS...', 'READY!']
-
-// Did the visitor already press start in this visit?
-function alreadySeen() {
-  try {
-    return sessionStorage.getItem('bootSeen') === 'yes'
-  } catch {
-    return false
-  }
-}
 
 // Loading screen (home page only, once per visit)
 // status is '' while loading, 'ready' when the button shows, 'gone' when closed
 function BootScreen() {
-  var startSeen = alreadySeen() || reduceMotion
+  var startSeen = bootDone()
   var [status, setStatus] = useState(startSeen ? 'gone' : '')
   var [percent, setPercent] = useState(0)
   var buttonRef = useRef(null)
 
   function closeBoot() {
     setStatus('gone')
+    // tell the home page it can start its opening animation
+    window.dispatchEvent(new Event('bootclosed'))
     try {
       sessionStorage.setItem('bootSeen', 'yes')
     } catch {

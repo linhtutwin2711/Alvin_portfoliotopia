@@ -13,3 +13,15 @@ export function fadeInOnScroll() {
     }
   }
 }
+
+// true when the loading screen does not need to show (already pressed start, or reduced motion)
+export function bootDone() {
+  if (reduceMotion) {
+    return true;
+  }
+  try {
+    return sessionStorage.getItem('bootSeen') === 'yes';
+  } catch {
+    return false;
+  }
+}

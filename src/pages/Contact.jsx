@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { openLink } from '../data.js'
 import { usePageTitle } from '../hooks.js'
+import Clock from '../components/Clock.jsx'
 
 // the three boxes in the form
 var fields = [
@@ -88,6 +89,11 @@ function Contact({ showMessage }) {
             <button className="btn" type="submit">Send message</button>
           </form>
         </div>
+      </section>
+
+      <section className="wrap clock-row fade">
+        <Clock />
+        <p>Based in Singapore.<br />Usually replying within a day.</p>
       </section>
     </main>
   )

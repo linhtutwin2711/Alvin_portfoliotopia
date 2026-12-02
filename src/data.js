@@ -2,6 +2,23 @@
 // Edit this file and every page updates.
 
 // ----- My projects -----
+// BrainHack 2026 photos (the files are in public/images). They are used on the BrainHack
+// project page AND on the BrainHack achievement. The first one is the cover.
+var brainhackPhotos = [
+  { src: '/images/brainhack-award.jpg', alt: 'My team on stage holding the 1st Runner-up sign at BrainHack 2026', caption: 'On stage with the 1st Runner-up sign' },
+  { src: '/images/brainhack-team.jpg', alt: 'My team at our desks during BrainHack 2026', caption: 'Our team at work during the event' },
+  { src: '/images/brainhack-game.jpg', alt: 'The title screen of our game, Phishing Story', caption: 'Our game: Phishing Story' }
+]
+
+// RP Resource Centre screenshots (files are in public/images). Shown on its project page.
+var rpPhotos = [
+  { src: '/images/rp-home.jpg', alt: 'The RP Resource Centre home page with log in buttons for students and admins', caption: 'Home page: students and admins log in from here' },
+  { src: '/images/rp-admin-inventory.jpg', alt: 'The admin inventory page showing each laptop model with its total, available, loaned and maintenance counts', caption: 'Admin: every laptop model with its stock (available, loaned, maintenance)' },
+  { src: '/images/rp-admin-reports.jpg', alt: 'The admin reports page with a monthly loan trend chart, most borrowed models and most requested models', caption: 'Admin: reports on loan trends and the most requested models' },
+  { src: '/images/rp-student-dashboard.jpg', alt: 'The student dashboard showing a current loan, its due date and quick actions', caption: 'Student dashboard: current loan, due date and quick actions' },
+  { src: '/images/rp-notifications.jpg', alt: 'The student notifications page listing approvals, rejections and overdue fine alerts', caption: 'Student notifications: approvals, rejections and overdue alerts' }
+]
+
 export var projects = [
   {
     id: 1,
@@ -66,6 +83,7 @@ export var projects = [
     title: 'BrainHack',
     type: 'uiux',
     color: 'c4',
+    cover: '/images/brainhack-cover.jpg',
     summary: 'A hackathon idea that my team turned into a clickable prototype and pitched. We placed first runner-up in 2026.',
     role: 'UI/UX designer',
     status: 'Active',
@@ -77,15 +95,40 @@ export var projects = [
       'Designed the key screens and linked them into a clickable prototype.',
       'Cleaned up the visuals and practised the demo for the pitch.'
     ],
-    outcome: 'A clickable prototype and a pitch that explained the idea clearly. My team placed first runner-up at BrainHack 2026.'
+    outcome: 'A clickable prototype and a pitch that explained the idea clearly. My team placed first runner-up at BrainHack 2026.',
+    award: '1st Runner-up · BrainHack 2026',
+    photos: brainhackPhotos
+  },
+  {
+    id: 5,
+    code: 'RP Resource Centre',
+    title: 'RP Resource Centre',
+    type: 'devops',
+    color: 'c5',
+    cover: '/images/rp-cover.jpg',
+    summary: 'A team laptop-loan system for RP students and admins, with email alerts, automated tests and automatic deployment to AWS.',
+    role: 'Automation and Ansible (team of 6)',
+    status: 'Complete',
+    tools: ['Node.js', 'Docker', 'Ansible', 'n8n', 'CI/CD'],
+    repo: 'https://github.com/Thiha256/Devops-CA2',
+    overview: 'The RP Resource Centre is a laptop-loan system for students and admins. Students request a laptop, admins approve and track the loans, and the system keeps a record of everything. I worked in a team of six, and my part was the automation: the email alerts and the Ansible setup.',
+    process: [
+      'Built the app with Node.js, Express, EJS and MySQL, then packaged it with Docker and docker-compose.',
+      'Set up GitHub Actions to install, check the code, scan it with Trivy, run 42 tests and build the Docker image on every change.',
+      'Added automatic deployment to an AWS EC2 server over SSH whenever the main branch is updated.',
+      'Wrote the Ansible playbooks that set the server up the same way every time (my part).',
+      'Built an n8n workflow that emails students when a loan is due soon and alerts admins when stock is low (my part).'
+    ],
+    outcome: 'The app runs in Docker on AWS, is checked by 42 automated tests, and deploys by itself whenever the team updates the main branch.',
+    photos: rpPhotos
   }
 ];
 
 // ----- My links. Paste your real links between the quotes. -----
 export var myLinks = {
-  github: '',
-  linkedin: '',
-  email: '',
+  github: 'https://github.com/linhtutwin2711',
+  linkedin: 'https://www.linkedin.com/in/lin-htut-win-702b48363/',
+  email: 'linhtutwin71@gmail.com',
   cv: '',
   repo: '',
   demo: ''
@@ -99,6 +142,14 @@ export var certs = [
   { tag: '???',  title: 'Cloud app development', by: 'Currently learning', state: 'locked' },
   { tag: '???',  title: 'Mobile app development', by: 'Currently learning', state: 'locked' },
   { tag: '???',  title: 'DevOps basics', by: 'Learning a little bit', state: 'locked' }
+];
+
+// ----- Home page: the lines that get typed under my name (add or change any) -----
+export var heroRoles = [
+  'Full-stack web builder',
+  'UI/UX designer in Figma',
+  'DevOps explorer',
+  'BrainHack 2026 first runner-up'
 ];
 
 // ----- Home page: "What I work with" pills -----
@@ -128,7 +179,9 @@ export var moments = [
   {
     top: '1st', bottom: 'runner-up',
     title: 'BrainHack 2026: First Runner-up',
-    text: 'My team placed first runner-up at BrainHack 2026. We turned one idea into a pitch-ready prototype in a short time, and I worked on the user flow and the screens in Figma.'
+    text: 'My team placed first runner-up at BrainHack 2026. We turned one idea into a pitch-ready prototype in a short time, and I worked on the user flow and the screens in Figma.',
+    // photos for this moment (shared with the BrainHack project page)
+    photos: brainhackPhotos
   },
   {
     top: 'Full', bottom: 'stack',

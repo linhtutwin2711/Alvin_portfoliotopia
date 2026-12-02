@@ -22,6 +22,39 @@ function Stars() {
       })
     }
 
+    // one shooting star now and then (the first one comes a few seconds after the page opens)
+    var comet = { x: 0, y: 0, vx: 0, vy: 0, life: 0 }
+    var nextComet = performance.now() + 3200
+
+    function drawComet() {
+      var now = performance.now()
+      if (comet.life <= 0 && now > nextComet) {
+        comet.x = canvas.width * (0.45 + Math.random() * 0.5)
+        comet.y = canvas.height * Math.random() * 0.3
+        comet.vx = -(9 + Math.random() * 4)
+        comet.vy = 4 + Math.random() * 2
+        comet.life = 1
+        nextComet = now + 7000 + Math.random() * 6000
+      }
+      if (comet.life > 0) {
+        var tailX = comet.x - comet.vx * 9
+        var tailY = comet.y - comet.vy * 9
+        var line = ctx.createLinearGradient(tailX, tailY, comet.x, comet.y)
+        line.addColorStop(0, 'rgba(255, 159, 122, 0)')
+        line.addColorStop(1, 'rgba(255, 240, 230, 1)')
+        ctx.globalAlpha = comet.life
+        ctx.strokeStyle = line
+        ctx.lineWidth = 2
+        ctx.beginPath()
+        ctx.moveTo(tailX, tailY)
+        ctx.lineTo(comet.x, comet.y)
+        ctx.stroke()
+        comet.x = comet.x + comet.vx
+        comet.y = comet.y + comet.vy
+        comet.life = comet.life - 0.014
+      }
+    }
+
     function draw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       for (var i = 0; i < stars.length; i++) {
@@ -41,6 +74,7 @@ function Stars() {
         ctx.fillRect(s.x * canvas.width, s.y * canvas.height, s.size, s.size)
       }
       if (!reduceMotion) {
+        drawComet()
         frameId = requestAnimationFrame(draw)
       }
     }

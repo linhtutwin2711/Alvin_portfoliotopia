@@ -1,73 +1,172 @@
-import { useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { projects, openLink } from '../data.js'
 import { usePageTitle } from '../hooks.js'
 
-var tabList = [
-  { key: 'overview', label: 'Overview' },
-  { key: 'process', label: 'Process' },
-  { key: 'outcome', label: 'Outcome' }
-]
+var typeNames = { web: 'Web', uiux: 'UI/UX', devops: 'DevOps' }
+
+// 1 -> "01"
+function pad(n) {
+  if (n < 10) {
+    return '0' + n
+  }
+  return '' + n
+}
 
 // The page for one project
 function ProjectBody({ id, showMessage }) {
   var p = projects[id - 1]
-  var [tab, setTab] = useState('overview')
+  var hero = useRef(null)
+  var bar = useRef(null)
   usePageTitle(p.title + ' - Lin Htut Win Alvin')
 
   // previous and next project
-  var prevIndex = (p.id - 2 + projects.length) % projects.length
-  var nextIndex = p.id % projects.length
+  var prev = projects[(p.id - 2 + projects.length) % projects.length]
+  var next = projects[p.id % projects.length]
 
-  // tab buttons
-  var tabButtons = []
-  for (var i = 0; i < tabList.length; i++) {
-    var t = tabList[i]
-    var cls = ''
-    if (t.key === tab) { cls = 'on' }
-    // .bind remembers which button this is, so each click sets its own value
-    tabButtons.push(
-      <button className={cls} key={t.key} onClick={setTab.bind(null, t.key)}>{t.label}</button>
+  // the thin line at the top that fills as you scroll down the page
+  useEffect(function () {
+    function onScroll() {
+      if (!bar.current) { return }
+      var max = document.documentElement.scrollHeight - window.innerHeight
+      var ratio = 0
+      if (max > 0) { ratio = window.scrollY / max }
+      bar.current.style.transform = 'scaleX(' + ratio + ')'
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return function () {
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
+  // the big disc leans towards your mouse
+  function tilt(e) {
+    var box = e.currentTarget.getBoundingClientRect()
+    var x = (e.clientX - box.left) / box.width - 0.5
+    var y = (e.clientY - box.top) / box.height - 0.5
+    e.currentTarget.style.setProperty('--mx', x.toFixed(3))
+    e.currentTarget.style.setProperty('--my', y.toFixed(3))
+  }
+
+  function tiltReset(e) {
+    e.currentTarget.style.setProperty('--mx', 0)
+    e.currentTarget.style.setProperty('--my', 0)
+  }
+
+  // open this project's own repo if it has one, otherwise the default link
+  function openRepo() {
+    if (p.repo) {
+      window.open(p.repo, '_blank')
+    } else {
+      openLink('repo', showMessage)
+    }
+  }
+
+  // the tools, as small chips
+  var chips = []
+  for (var t = 0; t < p.tools.length; t++) {
+    chips.push(<span className="pdx-chip" key={t}>{p.tools[t]}</span>)
+  }
+
+  // photos of the project (only some projects have them)
+  var photoList = []
+  if (p.photos) {
+    for (var q = 0; q < p.photos.length; q++) {
+      photoList.push(
+        <figure key={q}>
+          <img src={p.photos[q].src} alt={p.photos[q].alt} loading="lazy" />
+          <figcaption>{p.photos[q].caption}</figcaption>
+        </figure>
+      )
+    }
+  }
+
+  // the steps of how I made it
+  var steps = []
+  for (var s = 0; s < p.process.length; s++) {
+    steps.push(
+      <li className="pdx-step fade" key={s}>
+        <span className="pdx-num">{pad(s + 1)}</span>
+        <p>{p.process[s]}</p>
+      </li>
     )
   }
 
-  // the text under the tabs
-  var panel
-  if (tab === 'overview') {
-    panel = <p>{p.overview}</p>
-  } else if (tab === 'outcome') {
-    panel = <p>{p.outcome}</p>
-  } else {
-    var steps = []
-    for (var j = 0; j < p.process.length; j++) {
-      steps.push(<li key={j}>{p.process[j]}</li>)
-    }
-    panel = <ol>{steps}</ol>
-  }
-
   return (
-    <main>
-      <section className="wrap page-top">
-        <Link className="back" to="/projects">← Back to projects</Link>
-        <h1>{p.title}</h1>
-        <p>{p.summary}</p>
-        <div className="info-pills">
-          <span>Role: <b>{p.role}</b></span>
-          <span>Status: <b>{p.status}</b></span>
-          <span>Tools: <b>{p.tools.join(', ')}</b></span>
-        </div>
-        <div className="buttons" style={{ marginTop: '10px' }}>
-          <button className="btn btn-line" onClick={function () { openLink('repo', showMessage) }}>GitHub repo</button>
-          <button className="btn btn-line" onClick={function () { openLink('demo', showMessage) }}>Live demo</button>
+    <main className="pdx">
+      <div className="pdx-progress" ref={bar} aria-hidden="true"></div>
+
+      <section className="pdx-hero" ref={hero} onMouseMove={tilt} onMouseLeave={tiltReset}>
+        <div className={'pdx-glow ' + p.color} aria-hidden="true"></div>
+
+        <div className="pdx-text">
+          <Link className="pdx-back" to="/projects" data-cursor="BACK">← all projects</Link>
+          <span className="pdx-count">{pad(p.id)} / {pad(projects.length)}</span>
+          {p.award ? <Link className="pdx-award" to="/achievements" data-cursor="VIEW">★ {p.award}</Link> : null}
+          <h1 className="pdx-title"><span>{p.title}</span></h1>
+          <p className="pdx-summary">{p.summary}</p>
+
+          <dl className="pdx-meta">
+            <div><dt>Role</dt><dd>{p.role}</dd></div>
+            <div><dt>Status</dt><dd>{p.status}</dd></div>
+            <div><dt>Type</dt><dd>{typeNames[p.type]}</dd></div>
+          </dl>
+
+          <div className="pdx-chips">{chips}</div>
+
+          <div className="buttons">
+            <button className="btn" onClick={openRepo}>GitHub repo</button>
+            <button className="btn btn-line" onClick={function () { openLink('demo', showMessage) }}>Live demo</button>
+          </div>
         </div>
 
-        <div className="tabs" role="group" aria-label="Project sections">{tabButtons}</div>
-        <div className="leaf" id="panel" aria-live="polite">{panel}</div>
-
-        <div className="pager">
-          <Link className="btn btn-line" to={'/projects/' + projects[prevIndex].id}>← Previous</Link>
-          <Link className="btn" to={'/projects/' + projects[nextIndex].id}>Next →</Link>
+        <div className="pdx-stage" aria-hidden="true">
+          <div className="pdx-disc">
+            <span className={'disc-face pdx-face ' + p.color + (p.cover ? ' has-cover' : '')} style={p.cover ? { backgroundImage: 'url(' + p.cover + ')' } : null}></span>
+            <span className="disc-hole"></span>
+            <span className="pdx-label">{p.code}</span>
+            <svg className="ring" viewBox="0 0 100 100">
+              <path pathLength="1" d="M52 3 C80 1 98 22 97 50 C96 79 74 98 47 97 C20 96 3 76 4 49 C5 22 26 5 54 4 C60 3.5 64 4 67 6" />
+            </svg>
+          </div>
         </div>
+
+        <span className="pdx-scroll">scroll ↓</span>
+      </section>
+
+      <section className="pdx-sec wrap">
+        <p className="pdx-label-small">01 / Overview</p>
+        <p className="pdx-big fade">{p.overview}</p>
+      </section>
+
+      <section className="pdx-sec wrap">
+        <p className="pdx-label-small">02 / How I made it</p>
+        <ol className="pdx-steps">{steps}</ol>
+      </section>
+
+      <section className="pdx-sec wrap">
+        <p className="pdx-label-small">03 / Outcome</p>
+        <div className={'pdx-outcome fade ' + p.color}>
+          <span className="sp-star"></span>
+          <p>{p.outcome}</p>
+        </div>
+      </section>
+
+      {p.photos ? (
+        <section className="pdx-sec wrap">
+          <p className="pdx-label-small">04 / Photos</p>
+          <div className={'ac-gallery pdx-gallery' + (p.photos.length > 3 ? ' wide' : '')}>{photoList}</div>
+        </section>
+      ) : null}
+
+      <section className="pdx-next wrap">
+        <Link className={'pdx-nextcard ' + next.color} to={'/projects/' + next.id} data-cursor="NEXT">
+          <span>Next project</span>
+          <b>{next.title}</b>
+          <em>→</em>
+        </Link>
+        <Link className="pdx-prev" to={'/projects/' + prev.id}>← previous: {prev.title}</Link>
       </section>
     </main>
   )
@@ -81,7 +180,7 @@ function ProjectDetail({ showMessage }) {
     id = 1
   }
 
-  // key={id} makes React start fresh (back on the Overview tab) for each project
+  // key={id} makes React start fresh for each project
   return <ProjectBody key={id} id={id} showMessage={showMessage} />
 }
 

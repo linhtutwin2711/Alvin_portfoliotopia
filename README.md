@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # LHW: LEVEL UP (React version)
 
 Alvin's portfolio, rebuilt with React + Vite. Same design as the HTML version.
@@ -37,3 +38,6 @@ This makes a `dist` folder. Upload the project to GitHub, then connect it to Ver
 ## Adding a link
 
 Open `src/data.js` and paste your link between the quotes in `myLinks`.
+=======
+# Alvin_portfoliotopia
+>>>>>>> d2fd74201f0b073c6d7f1b7208035796287d309f
