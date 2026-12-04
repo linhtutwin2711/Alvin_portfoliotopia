@@ -1,4 +1,4 @@
-// The 4 pages (the same 4 as the navbar) in the order you travel through them when you keep scrolling
+// The 4 pages in the order you travel through them when you keep scrolling
 export var journeyPages = [
   { path: '/', name: 'Home' },
   { path: '/about', name: 'About' },
@@ -6,7 +6,7 @@ export var journeyPages = [
   { path: '/achievements', name: 'Achievements' }
 ];
 
-// Which page of the journey is this address? (-1 = not one of the 4, like a project detail page or Contact)
+// Which page of the journey is this address? (-1 = not one of the 4, like a project detail page)
 export function journeyIndex(pathname) {
   var clean = pathname;
   if (clean.length > 1 && clean.charAt(clean.length - 1) === '/') {

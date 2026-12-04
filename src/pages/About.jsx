@@ -1,6 +1,6 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { bubbles, softSkills, certs } from '../data.js'
+import { bubbles, softSkills, certs, certificates } from '../data.js'
 import { usePageTitle } from '../hooks.js'
 
 // my story, told as game levels
@@ -10,38 +10,60 @@ var levels = [
   { tag: 'LVL 3', title: 'Next: an internship', text: 'I want to join a team and work on mobile or cloud app development.', state: 'locked' }
 ]
 
-// The credentials box (looks like a game save file)
+// The credentials box: the BrainHack award, then my 10 best certificates (each opens its PDF in a new tab)
+// how many certificates show before the arrow is clicked
+var FIRST_SHOWN = 3
+
 function Vault() {
-  var done = 0
-  var now = 0
-  var items = []
+  var [open, setOpen] = useState(false)
+  var awards = []
   for (var i = 0; i < certs.length; i++) {
     var c = certs[i]
-    var mark = ''
-    if (c.state === 'done') { mark = '✓'; done++ }
-    if (c.state === 'now') { now++ }
-    items.push(
+    awards.push(
       <li className={'cert ' + c.state} key={i}>
         <span className="cert-tag">{c.tag}</span>
         <div className="cert-text"><b>{c.title}</b><small>{c.by}</small></div>
-        <span className="cert-mark">{mark}</span>
+        <span className="cert-mark">✓</span>
       </li>
     )
   }
-  // a finished one counts fully, one in progress counts half
-  var percent = ((done + now / 2) / certs.length) * 100
+
+  // my 10 best certificates: same card style as the award, each one opens its PDF in a new tab
+  var certItems = []
+  var shown = open ? certificates.length : FIRST_SHOWN
+  for (var k = 0; k < shown; k++) {
+    var cert = certificates[k]
+    certItems.push(
+      <li key={k}>
+        <a className="cert done" href={cert.file} target="_blank" rel="noopener noreferrer" title="Open the PDF" aria-label={'Open certificate: ' + cert.title}>
+          <span className="cert-tag">{cert.date.slice(-4)}</span>
+          <div className="cert-text"><b>{cert.title}</b><small>{cert.by + ' · ' + cert.date}</small></div>
+          <span className="cert-mark">✓</span>
+        </a>
+      </li>
+    )
+  }
 
   return (
     <section className="vault" aria-label="Credentials">
-      <div className="vault-top">
-        <span className="vault-file">CERTS.DAT</span>
-        <span className="vault-count" id="vault-count">{done + ' earned · ' + now + ' in progress'}</span>
-      </div>
       <h3>Credentials</h3>
-      <div className="vault-bar" aria-hidden="true"><i id="vault-fill" style={{ width: percent + '%' }}></i></div>
-      <ul className="vault-list" id="vault-list">{items}</ul>
+      <ul className="vault-list" id="vault-list">{awards}{certItems}</ul>
+      <button type="button" className={'vault-more' + (open ? ' open' : '')} onClick={function () { setOpen(!open) }} aria-expanded={open} aria-controls="vault-list">
+        <span>{open ? 'Show fewer certificates' : 'Show ' + (certificates.length - FIRST_SHOWN) + ' more certificates'}</span>
+        <i aria-hidden="true">▾</i>
+      </button>
     </section>
   )
+}
+
+// 1 becomes 01, 2 becomes 02 ...
+function pad2(n) {
+  return n < 10 ? '0' + n : '' + n
+}
+
+// "Let's talk" opens the hello pop-up (HelloPopup.jsx), same as the Say hello button
+function openHello() {
+  window.dispatchEvent(new Event('openhello'))
 }
 
 function About({ showMessage }) {
@@ -99,7 +121,6 @@ function About({ showMessage }) {
             <p>I'm studying a Diploma in Information Technology at Republic Polytechnic, with a major in Full-Stack Development. I've learnt web app and mobile app development, UI/UX and games, and my favourite moment is when a rough idea finally starts working.</p>
             <div className="buttons">
               <a className="btn" href="/Alvin_Resume.pdf" target="_blank" rel="noopener noreferrer">Download Resume</a>
-              <Link className="btn btn-line" to="/contact">Get in touch</Link>
             </div>
           </section>
 
@@ -145,7 +166,7 @@ function About({ showMessage }) {
             <span className="ab-top"><span>What I'm looking for</span><span>06</span></span>
             <h2>An internship where I can build real apps.</h2>
             <p>I want to learn from a team and work on mobile or cloud app development, with a little bit of DevOps. I care about small things like spacing, colours and how an app feels to use.</p>
-            <div className="buttons"><Link className="btn" to="/contact">Let's talk</Link><Link className="btn btn-line" to="/projects">See my projects</Link></div>
+            <div className="buttons"><button type="button" className="btn" onClick={openHello}>Let's talk</button><Link className="btn btn-line" to="/projects">See my projects</Link></div>
           </section>
 
         </div>

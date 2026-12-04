@@ -76,9 +76,6 @@ function ScrollJourney() {
     if (ji >= 0) {
       return { name: journeyPages[ji].name, num: pad2(ji + 1), idx: ji, kind: 'page' }
     }
-    if (clean === '/contact') {
-      return { name: 'Contact', num: '@', idx: -1, kind: 'other' }
-    }
     return { name: 'Lost', num: '?', idx: -1, kind: 'other' }
   }
 

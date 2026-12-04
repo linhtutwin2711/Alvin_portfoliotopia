@@ -381,11 +381,22 @@ export var myLinks = {
 // ----- My credentials. Change this list when you earn a new one! -----
 // state can be 'done' (earned), 'now' (working on it) or 'locked' (not yet)
 export var certs = [
-  { tag: '2025', title: 'BrainHack Code EXP 2025: First Runner-up', by: 'BrainHack', state: 'done' },
-  { tag: 'NOW',  title: 'Diploma in Information Technology', by: 'Republic Polytechnic', state: 'now' },
-  { tag: '???',  title: 'Cloud app development', by: 'Currently learning', state: 'locked' },
-  { tag: '???',  title: 'Mobile app development', by: 'Currently learning', state: 'locked' },
-  { tag: '???',  title: 'DevOps basics', by: 'Learning a little bit', state: 'locked' }
+  { tag: '2025', title: 'BrainHack Code EXP 2025: First Runner-up', by: 'BrainHack', state: 'done' }
+];
+
+// ----- About page: my 10 best certificates (each one opens its PDF in a new tab, like the resume) -----
+// To change one: swap the file name (the PDFs are in public/certificates) and edit the words.
+export var certificates = [
+  { title: 'AI for Essential Digital Skills', by: 'AI Singapore · AVPN', date: 'Aug 2026', file: '/certificates/ai-for-essential-digital-skills.pdf' },
+  { title: 'AI Ethics & Governance', by: 'AI Singapore · NUS AI Institute', date: 'Aug 2026', file: '/certificates/ai-ethics-and-governance.pdf' },
+  { title: 'Python Essential Training', by: 'LinkedIn Learning · 4 h 23 min', date: 'Jan 2026', file: '/certificates/python-essential-training.pdf' },
+  { title: 'Certified Entry-Level Python Programmer (PCEP-30-02) Cert Prep', by: 'LinkedIn Learning · 3 h 56 min', date: 'Jul 2025', file: '/certificates/pcep-30-02-cert-prep.pdf' },
+  { title: 'Building a Website with Node.js and Express.js', by: 'LinkedIn Learning · 3 h 10 min', date: 'Aug 2026', file: '/certificates/nodejs-expressjs-website.pdf' },
+  { title: 'Programming Foundations: APIs and Web Services', by: 'LinkedIn Learning · 2 h 15 min', date: 'Aug 2026', file: '/certificates/apis-and-web-services.pdf' },
+  { title: 'JavaScript: Web Form Programming', by: 'LinkedIn Learning · 2 h 47 min', date: 'Jul 2026', file: '/certificates/javascript-web-form-programming.pdf' },
+  { title: 'Unit Testing and Test Driven Development in Python', by: 'LinkedIn Learning · 2 h', date: 'Jan 2026', file: '/certificates/unit-testing-tdd-python.pdf' },
+  { title: 'MongoDB CRUD Operations in Python', by: 'MongoDB', date: 'Feb 2026', file: '/certificates/mongodb-crud-python.pdf' },
+  { title: 'MongoDB Aggregation', by: 'MongoDB', date: 'Feb 2026', file: '/certificates/mongodb-aggregation.pdf' }
 ];
 
 // ----- Home page: the lines that get typed under my name (add or change any) -----

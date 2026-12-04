@@ -1,16 +1,14 @@
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 
 // The menu on every page: the logo (top left), a "Say hello" button (top right, opens the hello pop-up)
 // and a round pill menu at the bottom. It looks the same on every page, like on the Home wall.
-// There is no Contact link in the pill menu because the "Say hello" button already opens the hello pop-up.
+// There is no Contact page: the "Say hello" button opens the hello pop-up instead.
 // the Say hello button opens the pop-up (HelloPopup.jsx)
 function openHello() {
   window.dispatchEvent(new Event('openhello'))
 }
 
 function Navbar() {
-  var location = useLocation()
-
   // NavLink adds the "active" class (and aria-current) for the page you are on.
   // "end" on Home stops it from being active on every page.
   return (
@@ -19,9 +17,7 @@ function Navbar() {
         <img src="/images/logo-clean.png" alt="Lin Htut Win Alvin logo" />
       </Link>
 
-      {location.pathname !== '/contact' ? (
-        <button type="button" className="gn-talk" onClick={openHello}>Say hello</button>
-      ) : null}
+      <button type="button" className="gn-talk" onClick={openHello}>Say hello</button>
 
       <nav className="gn-nav" aria-label="Main menu">
         <NavLink to="/" end>Home</NavLink>

@@ -15,7 +15,6 @@ import About from './pages/About.jsx'
 import Projects from './pages/Projects.jsx'
 import ProjectDetail from './pages/ProjectDetail.jsx'
 import Achievements from './pages/Achievements.jsx'
-import Contact from './pages/Contact.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function App() {
@@ -65,7 +64,6 @@ function App() {
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/:id" element={<ProjectDetail showMessage={showMessage} />} />
         <Route path="/achievements" element={<Achievements />} />
-        <Route path="/contact" element={<Contact showMessage={showMessage} />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
 
