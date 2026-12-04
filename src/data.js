@@ -344,7 +344,7 @@ export var projects = [
     title: 'Hidden Gems',
     type: 'mobile',
     color: 'c13',
-    video: '',
+    video: '/videos/hidden-gems-demo.mp4',
     cover: '/images/hiddengems-cover.jpg',
     summary: 'A phone app for keeping a bucket list of places to try in Singapore, like cafes, food centres, attractions and shops, with a photo on each place. Your list is saved on the phone.',
     role: 'Developer',
