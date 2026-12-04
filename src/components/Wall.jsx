@@ -280,7 +280,6 @@ function Wall({ list, go }) {
         key={s}
         to={'/projects/' + p.id}
         className="wall-tile"
-        data-cursor="VIEW"
         draggable="false"
         aria-label={'Open project: ' + p.title}
         ref={(function (index) {
@@ -294,12 +293,15 @@ function Wall({ list, go }) {
         <span className="wt-bottom"><span className="wt-chips">{chipEls}</span><span>{p.status}</span></span>
 
         <span className="wt-peek">
+          {p.cover ? <span className="wt-peek-media"><img src={p.cover} alt="" draggable="false" loading="lazy" /></span> : null}
           <span className="wt-peek-type">{typeNames[p.type]} · {p.status}</span>
           <b className="wt-peek-title">{p.title}</b>
           <span className="wt-peek-text">{p.overview}</span>
           <span className="wt-peek-role"><i>Role</i>{p.role}</span>
           <span className="wt-chips wt-peek-tools">{toolEls}</span>
-          <span className="wt-peek-go">Open project <span>→</span></span>
+          <span className="wt-peek-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </span>
         </span>
       </Link>
     )

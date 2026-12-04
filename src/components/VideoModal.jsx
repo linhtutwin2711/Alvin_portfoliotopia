@@ -112,7 +112,7 @@ function VideoModal({ project, from, onClose }) {
         <div className="vm-bar-top">
           <span className="vm-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span className="vm-name">{project.code} · demo</span>
-          <button className="vm-close" ref={closeBtn} onClick={close} aria-label="Close video" data-cursor="CLOSE">✕</button>
+          <button className="vm-close" ref={closeBtn} onClick={close} aria-label="Close video">✕</button>
         </div>
         <div className="vm-screen">{player}</div>
         {url ? (

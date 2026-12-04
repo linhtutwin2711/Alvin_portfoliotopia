@@ -293,7 +293,7 @@ function AchievementWall({ cards, paused, onOpen }) {
       )
     }
     list.push(
-      <button className={hot === i ? 'wl-card hot' : 'wl-card'} key={i} data-index={i} data-ratio={c.ratio} data-cursor="OPEN"
+      <button className={hot === i ? 'wl-card hot' : 'wl-card'} key={i} data-index={i} data-ratio={c.ratio}
         aria-label={c.label + ' (open)'}
         onClick={clickCard} onMouseEnter={enterCard} onMouseLeave={leaveCard} onFocus={enterCard} onBlur={leaveCard}>
         <span className="wl-bend">{strips}</span>

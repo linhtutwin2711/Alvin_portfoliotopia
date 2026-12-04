@@ -181,10 +181,6 @@ function ProjectDiscs({ list }) {
     var cls = 'disc'
     if (d === 0) { cls += ' active' }
 
-    var cursorWord = 'OPEN'
-    if (d > 0) { cursorWord = 'NEXT' }
-    if (d < 0) { cursorWord = 'BACK' }
-
     // (the position of each disc is set by draw(), not here)
     var faceClass = 'disc-face ' + p.color
     var faceStyle = null
@@ -194,7 +190,7 @@ function ProjectDiscs({ list }) {
     }
 
     discs.push(
-      <button className={cls} key={p.id} data-cursor={cursorWord}
+      <button className={cls} key={p.id}
         aria-label={p.title + (d === 0 ? ' (open project)' : ' (show project)')}
         data-index={i} onClick={clickDisc}
         onMouseEnter={enterDisc} onMouseLeave={leaveDisc} onFocus={enterDisc} onBlur={leaveDisc}>
@@ -202,6 +198,16 @@ function ProjectDiscs({ list }) {
           <span className="disc-label">{p.code}</span>
         </span>
         <span className="disc-hole"></span>
+        <span className="disc-peek" aria-hidden="true">
+          {p.cover ? <span className="wt-peek-media"><img src={p.cover} alt="" draggable="false" loading="lazy" /></span> : null}
+          <span className="wt-peek-type">{typeNames[p.type]} · {p.status}</span>
+          <b className="wt-peek-title">{p.title}</b>
+          <span className="wt-peek-text">{p.overview}</span>
+          <span className="wt-peek-role"><i>Role</i>{p.role}</span>
+          <span className="wt-peek-go">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </span>
+        </span>
         {d === 0 ? (
           <svg className="ring" viewBox="0 0 100 100" aria-hidden="true">
             <path pathLength="1" d="M52 3 C80 1 98 22 97 50 C96 79 74 98 47 97 C20 96 3 76 4 49 C5 22 26 5 54 4 C60 3.5 64 4 67 6" />
@@ -213,7 +219,7 @@ function ProjectDiscs({ list }) {
 
   var cur = list[hover !== null ? hover : active]
   var links = [
-    <Link key="open" to={'/projects/' + cur.id} data-cursor="OPEN">Open project</Link>
+    <Link key="open" to={'/projects/' + cur.id}>Open project</Link>
   ]
   if (cur.repo) {
     links.push(<a key="repo" href={cur.repo} target="_blank" rel="noreferrer">GitHub</a>)

@@ -226,7 +226,7 @@ function AchievementSpiral({ items, paused, onOpen }) {
     if (item.state === 'locked') { cls += ' locked' }
     if (item.photos.length > 0) { cls += ' photo' }
     cards.push(
-      <button className={cls} key={i} data-index={i} data-cursor="OPEN"
+      <button className={cls} key={i} data-index={i}
         aria-label={item.title + ' (open)'}
         onClick={clickCard} onMouseEnter={enterCard} onMouseLeave={leaveCard} onFocus={enterCard} onBlur={leaveCard}>
         {item.photos.length > 0 ? (

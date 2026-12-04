@@ -782,6 +782,23 @@ body.booting { overflow: hidden; }
 }
 @keyframes discFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
+/* hover on a disc: same as the Home wall. The disc turns into a panel with the picture behind the project facts and a round arrow */
+.disc-peek {
+  position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  padding: 15% 17%; border-radius: 50%; overflow: hidden; isolation: isolate; text-align: center;
+  background: linear-gradient(160deg, #17203a, #0a0e1c); box-shadow: inset 0 0 0 1px rgba(255, 159, 122, .55);
+  opacity: 0; transform: scale(.94); pointer-events: none; transition: opacity .3s, transform .4s cubic-bezier(.2, .8, .2, 1);
+}
+.disc:hover .disc-peek, .disc:focus-visible .disc-peek { opacity: 1; transform: none; }
+.disc-peek .wt-peek-title { font-size: clamp(16px, 2.2vmin, 22px); }
+.disc-peek .wt-peek-text { font-size: 12px; line-height: 1.45; -webkit-line-clamp: 3; }
+.disc-peek .wt-peek-go { align-self: center; width: 40px; height: 40px; }
+.disc:hover .wt-peek-media, .disc:focus-visible .wt-peek-media { transform: scale(1); }
+.disc:hover .wt-peek-go, .disc:focus-visible .wt-peek-go { background: #fff; color: #05070f; transform: scale(1.08); }
+.disc:hover .wt-peek-go svg, .disc:focus-visible .wt-peek-go svg { transform: translateX(3px); }
+.disc:hover .disc-hole, .disc:hover .ring { opacity: 0; }
+@media (hover: none) and (pointer: coarse) { .disc-peek { display: none; } }
+
 /* the hand-drawn circle that draws itself around the middle disc */
 .ring { position: absolute; inset: -8%; width: 116%; height: 116%; overflow: visible; pointer-events: none; }
 .ring path {
@@ -1410,23 +1427,28 @@ body.warping .wipe { visibility: hidden; }
 .wt-dots { position: absolute; left: 9px; top: 8px; display: flex; gap: 4px; }
 .wt-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .55); }
 
-/* hover: the tile turns into a panel that shows what is inside the project */
+/* hover: like the Say hello cards, the project picture fades in behind the words and the round arrow turns white */
 .wall-tile:hover { z-index: 3; }
 .wt-peek {
   position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 22px 22px 20px;
-  background: linear-gradient(160deg, #17203a, #0a0e1c); text-transform: none; letter-spacing: 0;
-  opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .25s, transform .3s cubic-bezier(.2, .8, .2, 1);
+  background: linear-gradient(160deg, #17203a, #0a0e1c); text-transform: none; letter-spacing: 0; overflow: hidden; isolation: isolate;
+  opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .3s, transform .4s cubic-bezier(.2, .8, .2, 1);
 }
 .wall-tile:hover .wt-peek, .wall-tile:focus-visible .wt-peek { opacity: 1; transform: none; }
+.wt-peek-media { position: absolute; inset: 0; z-index: -1; transform: scale(1.08); transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+.wt-peek-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 7, 15, .72), rgba(5, 7, 15, .58) 55%, rgba(5, 7, 15, .82)); }
+.wt-peek-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.wall-tile:hover .wt-peek-media { transform: scale(1); }
 .wt-peek-type { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--coral); }
 .wt-peek-title { font: 700 clamp(20px, 2vw, 26px)/1.15 'Space Grotesk', Arial, sans-serif; color: var(--text); }
-.wt-peek-text { font: 400 13px/1.55 'Inter', Arial, sans-serif; color: var(--soft); display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.wt-peek-text { font: 400 13px/1.55 'Inter', Arial, sans-serif; color: rgba(255, 255, 255, .86); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .wt-peek-role { font: 600 11px/1.4 'Inter', Arial, sans-serif; color: var(--text); }
-.wt-peek-role i { display: block; font-style: normal; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.wt-peek-role i { display: block; font-style: normal; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
 .wt-peek-tools { margin-top: 2px; }
-.wt-peek-go { margin-top: 4px; font: 700 12px/1 'Space Grotesk', Arial, sans-serif; color: var(--coral); }
-.wt-peek-go span { display: inline-block; transition: transform .2s; }
-.wall-tile:hover .wt-peek-go span { transform: translateX(5px); }
+.wt-peek-go { align-self: flex-end; width: 44px; height: 44px; margin-top: 4px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .75); color: #fff; transition: background .3s, color .3s, transform .4s cubic-bezier(.2, .8, .2, 1); }
+.wt-peek-go svg { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.wall-tile:hover .wt-peek-go { background: #fff; color: #05070f; transform: scale(1.08); }
+.wall-tile:hover .wt-peek-go svg { transform: translateX(3px); }
 @media (hover: none) and (pointer: coarse) { .wt-peek { display: none; } }
 
 /* the things floating on top of the wall */
@@ -1463,7 +1485,14 @@ body.warping .wipe { visibility: hidden; }
 /* the list view */
 .wh-list { position: absolute; inset: 0; z-index: 4; overflow-y: auto; padding: 110px 28px 100px; max-width: 1100px; margin: 0 auto; }
 .wh-row { display: grid; grid-template-columns: 50px 1.3fr .6fr 1.4fr .7fr; gap: 14px; align-items: center; padding: 20px 10px; border-bottom: 1px solid rgba(255, 255, 255, .13); color: var(--soft); text-decoration: none; font: 600 12px/1.4 'JetBrains Mono', ui-monospace, Consolas, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; transition: background .2s, color .2s, padding-left .25s; }
-.wh-row:hover { background: rgba(255, 159, 122, .08); color: var(--peach); padding-left: 22px; }
+.wh-row { position: relative; overflow: hidden; isolation: isolate; }
+.wh-row > span { position: relative; z-index: 1; }
+.wh-row:hover { background: rgba(255, 159, 122, .08); color: #fff; padding-left: 22px; }
+/* the project picture fades in behind the row, like the Say hello cards */
+.wh-row > .wh-media { position: absolute; inset: 0; z-index: -1; opacity: 0; transform: scale(1.06); transition: opacity .45s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
+.wh-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 7, 15, .88), rgba(5, 7, 15, .6)); }
+.wh-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wh-row:hover > .wh-media, .wh-row:focus-visible > .wh-media { opacity: 1; transform: scale(1); }
 .wh-name { font: 700 clamp(20px, 3vw, 34px)/1.15 'Space Grotesk', Arial, sans-serif; letter-spacing: -.3px; text-transform: none; color: var(--text); }
 .wh-state { text-align: right; }
 

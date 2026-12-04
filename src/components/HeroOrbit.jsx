@@ -99,7 +99,7 @@ function HeroOrbit({ list, go }) {
     }
     items.push(
       <Link key={p.id} to={'/projects/' + p.id} className={'mini-disc ' + p.color} style={style}
-        data-cursor={p.title} aria-label={'Open project: ' + p.title}></Link>
+        aria-label={'Open project: ' + p.title}></Link>
     )
   }
 

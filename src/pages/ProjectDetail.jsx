@@ -123,9 +123,9 @@ function ProjectBody({ id, showMessage }) {
         <div className={'pdx-glow ' + p.color} aria-hidden="true"></div>
 
         <div className="pdx-text">
-          <Link className="pdx-back" to="/projects" data-cursor="BACK">← all projects</Link>
+          <Link className="pdx-back" to="/projects">← all projects</Link>
           <span className="pdx-count">{pad(p.id)} / {pad(projects.length)}</span>
-          {p.award ? <Link className="pdx-award" to="/achievements" data-cursor="VIEW">★ {p.award}</Link> : null}
+          {p.award ? <Link className="pdx-award" to="/achievements">★ {p.award}</Link> : null}
           <h1 className="pdx-title"><span>{p.title}</span></h1>
           <p className="pdx-summary">{p.summary}</p>
 
@@ -141,7 +141,7 @@ function ProjectBody({ id, showMessage }) {
             {p.repo || p.type !== 'design' ? <button className="btn" onClick={openRepo}>GitHub repo</button> : null}
             {p.demo ? <button className="btn" onClick={function () { window.open(p.demo, '_blank') }}>Live demo</button> : null}
             {showVideo ? (
-              <button className="btn-watch" onClick={openVideo} data-cursor="PLAY">
+              <button className="btn-watch" onClick={openVideo}>
                 <span className="bw-icon"><i></i></span>
                 <span className="bw-text"><b>Watch the demo</b><small>{p.video ? 'Play the video' : 'Video coming soon'}</small></span>
               </button>
@@ -150,7 +150,7 @@ function ProjectBody({ id, showMessage }) {
         </div>
 
         <div className="pdx-stage">
-          <button className="pdx-disc" onClick={showVideo ? openVideo : noVideo} data-cursor={showVideo ? 'PLAY' : undefined} aria-label={showVideo ? 'Watch the ' + p.title + ' demo video' : p.title}>
+          <button className="pdx-disc" onClick={showVideo ? openVideo : noVideo} aria-label={showVideo ? 'Watch the ' + p.title + ' demo video' : p.title}>
             <span className={'disc-face pdx-face ' + p.color + (p.cover ? ' has-cover' : '')} style={p.cover ? { backgroundImage: 'url(' + p.cover + ')' } : null}></span>
             <span className="disc-hole"></span>
             {showVideo ? <span className="pdx-play"><i></i></span> : null}
@@ -191,7 +191,7 @@ function ProjectBody({ id, showMessage }) {
       ) : null}
 
       <section className="pdx-next wrap">
-        <Link className={'pdx-nextcard ' + next.color} to={'/projects/' + next.id} data-cursor="NEXT">
+        <Link className={'pdx-nextcard ' + next.color} to={'/projects/' + next.id}>
           <span>Next project</span>
           <b>{next.title}</b>
           <em>→</em>

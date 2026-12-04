@@ -85,7 +85,8 @@ function Home() {
   for (var r = 0; r < shown.length; r++) {
     var q = shown[r]
     rows.push(
-      <Link key={q.id} to={'/projects/' + q.id} className="wh-row" data-cursor="VIEW">
+      <Link key={q.id} to={'/projects/' + q.id} className="wh-row">
+        {q.cover ? <span className="wh-media"><img src={q.cover} alt="" loading="lazy" /></span> : null}
         <span className="wh-num">{String(r + 1).padStart(2, '0')}</span>
         <span className="wh-name">{q.title}</span>
         <span className="wh-kind">{typeNames[q.type]}</span>
@@ -112,10 +113,10 @@ function Home() {
           <p className="wh-meta"><span>Singapore, SG</span><span>{time} GMT+8</span></p>
 
           <div className="wh-views" role="group" aria-label="How to show the projects">
-            <button className={view === 'grid' ? 'on' : ''} onClick={function () { setView('grid') }} aria-label="Wall view" data-cursor="WALL">
+            <button className={view === 'grid' ? 'on' : ''} onClick={function () { setView('grid') }} aria-label="Wall view">
               <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1" /><rect x="9" y="2" width="5" height="5" rx="1" /><rect x="2" y="9" width="5" height="5" rx="1" /><rect x="9" y="9" width="5" height="5" rx="1" /></svg>
             </button>
-            <button className={view === 'list' ? 'on' : ''} onClick={function () { setView('list') }} aria-label="List view" data-cursor="LIST">
+            <button className={view === 'list' ? 'on' : ''} onClick={function () { setView('list') }} aria-label="List view">
               <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="2" rx="1" /><rect x="2" y="7" width="12" height="2" rx="1" /><rect x="2" y="11" width="12" height="2" rx="1" /></svg>
             </button>
           </div>
