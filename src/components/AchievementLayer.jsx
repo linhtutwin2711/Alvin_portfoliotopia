@@ -44,7 +44,7 @@ function AchievementLayer({ item, nextItem, x, y, closing, isTop, onClose, onNex
     onNext(box.left + box.width / 2, box.top + box.height / 2)
   }
 
-  var stateText = 'Earned'
+  var stateText = item.statusText || 'Earned'
   if (item.state === 'now') { stateText = 'In progress' }
   if (item.state === 'locked') { stateText = 'Not unlocked yet' }
 
@@ -63,6 +63,67 @@ function AchievementLayer({ item, nextItem, x, y, closing, isTop, onClose, onNex
         <figcaption>{ph.caption}</figcaption>
       </figure>
     )
+  }
+
+  // the Social Activity page: how the module works, the hours done, and each activity
+  var socialPart = null
+  if (item.social) {
+    var sc = item.social
+    var ruleList = []
+    for (var r = 0; r < sc.rules.length; r++) {
+      var rule = sc.rules[r]
+      ruleList.push(
+        <li key={r}>
+          {rule.text}
+          {rule.link ? <span className="ac-source"> <a href={rule.link} target="_blank" rel="noreferrer">{rule.linkText}</a></span> : null}
+        </li>
+      )
+    }
+    var totalHours = 0
+    var actList = []
+    for (var a = 0; a < sc.activities.length; a++) {
+      var act = sc.activities[a]
+      totalHours = totalHours + act.hours
+      var media = <p className="ac-vid-soon">Video coming soon</p>
+      if (act.video) {
+        if (/\.(mp4|webm)$/i.test(act.video)) {
+          media = <video className="ac-vid" src={act.video} controls preload="metadata"></video>
+        } else {
+          media = <a className="ac-vid-link" href={act.video} target="_blank" rel="noreferrer">Watch the video</a>
+        }
+      }
+      actList.push(
+        <article className="ac-act" key={a}>
+          <div className="ac-act-top"><span>{act.tag}</span><span>{act.date} · {act.hours} h</span></div>
+          <h4>{act.title}</h4>
+          <p>{act.text}</p>
+          {media}
+        </article>
+      )
+    }
+    var barPercent = Math.min(100, (totalHours / sc.requiredHours) * 100)
+    socialPart = (
+      <section className="ac-social">
+        <h3>How the module works</h3>
+        <ul className="ac-rules">{ruleList}</ul>
+
+        <h3>My hours</h3>
+        <div className="ac-hours">
+          <div className="ac-hours-top"><b>{totalHours} / {sc.requiredHours} hours</b><span>{sc.activities.length} activities</span></div>
+          <div className="ac-bar"><i style={{ width: barPercent + '%' }}></i></div>
+        </div>
+
+        <h3>The {sc.activities.length} activities</h3>
+        <div className="ac-acts">{actList}</div>
+      </section>
+    )
+  }
+
+  // extra fact rows (like Prize, Event) if this achievement has any
+  var factRows = []
+  var factList = item.facts || []
+  for (var q = 0; q < factList.length; q++) {
+    factRows.push(<div key={'f' + q}><dt>{factList[q].label}</dt><dd>{factList[q].value}</dd></div>)
   }
 
   var stickerClass = 'ac-sticker'
@@ -95,8 +156,11 @@ function AchievementLayer({ item, nextItem, x, y, closing, isTop, onClose, onNex
         <dl className="ac-facts">
           <div><dt>Status</dt><dd>{stateText}</dd></div>
           <div><dt>Type</dt><dd>{item.type}</dd></div>
+          {factRows}
         </dl>
       </section>
+
+      {socialPart}
 
       {hasPhotos ? (
         <section className="ac-gallery" aria-label="Photos">

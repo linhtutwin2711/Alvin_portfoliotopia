@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { moments, certs } from '../data.js'
+import { moments } from '../data.js'
 import { usePageTitle } from '../hooks.js'
 import AchievementSpiral from '../components/AchievementSpiral.jsx'
 import AchievementLayer from '../components/AchievementLayer.jsx'
@@ -7,53 +7,37 @@ import AchievementLayer from '../components/AchievementLayer.jsx'
 // the card colours, used in turn
 var colorList = ['c1', 'c3', 'c2', 'c4', 'c5', 'c6']
 
-// Makes one list from "moments" (things I did) and "certs" (credentials), both in data.js.
-// Add to either list and it shows up here.
+// Makes the list from "moments" (things I did) in data.js.
+// Add to that list and it shows up here.
 function buildItems() {
   var list = []
 
   for (var i = 0; i < moments.length; i++) {
     var m = moments[i]
+    // the small line on the card: a Social Activity card counts its activities and hours
+    var kicker = 'Moment'
+    if (m.social) {
+      var hours = 0
+      for (var a = 0; a < m.social.activities.length; a++) {
+        hours = hours + m.social.activities[a].hours
+      }
+      kicker = m.social.activities.length + ' activities · ' + hours + ' hours'
+    }
     list.push({
       title: m.title,
       text: m.text,
       big: m.top + ' ' + m.bottom,
-      kicker: 'Moment',
-      type: 'Moment',
+      kicker: kicker,
+      type: m.type || 'Moment',
+      statusText: m.statusText || '',
+      social: m.social || null,
+      facts: m.facts || [],
       state: 'done',
       photos: m.photos || [],
       color: colorList[list.length % colorList.length]
     })
   }
 
-  for (var j = 0; j < certs.length; j++) {
-    var c = certs[j]
-
-    // skip a credential that is already shown as a moment (same title)
-    var already = false
-    for (var k = 0; k < moments.length; k++) {
-      if (moments[k].title === c.title) { already = true }
-    }
-    if (already) { continue }
-
-    var text = c.by
-    var big = c.tag
-    if (c.state === 'now') { text = c.by + '. I am working on this right now.' }
-    if (c.state === 'locked') {
-      text = c.by + '. A level I have not unlocked yet.'
-      big = '???'
-    }
-    list.push({
-      title: c.title,
-      text: text,
-      big: big,
-      kicker: c.by,
-      type: 'Credential',
-      state: c.state,
-      photos: [],
-      color: colorList[list.length % colorList.length]
-    })
-  }
   return list
 }
 

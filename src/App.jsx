@@ -5,9 +5,10 @@ import { fadeInOnScroll } from './utils.js'
 import Stars from './components/Stars.jsx'
 import XpBar from './components/XpBar.jsx'
 import Navbar from './components/Navbar.jsx'
-import PageWipe from './components/PageWipe.jsx'
 import CursorPill from './components/CursorPill.jsx'
+import MouseFX from './components/MouseFX.jsx'
 import ScrollJourney from './components/ScrollJourney.jsx'
+import HelloPopup from './components/HelloPopup.jsx'
 
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
@@ -53,8 +54,9 @@ function App() {
       <Stars />
       <XpBar />
       <Navbar />
-      <PageWipe />
       <ScrollJourney />
+      <HelloPopup />
+      <MouseFX />
       <CursorPill />
 
       <Routes>

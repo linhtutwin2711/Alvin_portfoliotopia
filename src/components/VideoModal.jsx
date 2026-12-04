@@ -11,7 +11,7 @@ function youtubeEmbed(url) {
     if (m) { id = m[1] }
   }
   if (!id) { return '' }
-  return 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0'
+  return 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&enablejsapi=1'
 }
 
 // The pop-up that opens when you click the disc.
@@ -20,6 +20,9 @@ function VideoModal({ project, from, onClose }) {
   var [closing, setClosing] = useState(false)
   var closeBtn = useRef(null)
   var closeRef = useRef(null)
+  var videoRef = useRef(null)
+  var frameRef = useRef(null)
+  var [speed, setSpeed] = useState(1)
   var isClosing = useRef(false)
   var url = project.video || ''
   var embed = youtubeEmbed(url)
@@ -29,6 +32,30 @@ function VideoModal({ project, from, onClose }) {
     isClosing.current = true
     setClosing(true)
     setTimeout(onClose, 300)
+  }
+
+  // jump forward or back by some seconds (only works for video files)
+  function skip(seconds) {
+    var v = videoRef.current
+    if (!v) { return }
+    var t = v.currentTime + seconds
+    if (t < 0) { t = 0 }
+    if (v.duration && t > v.duration) { t = v.duration }
+    v.currentTime = t
+  }
+
+  // go through the speeds 1x, 1.5x, 2x and back to 1x
+  function nextSpeed() {
+    var speeds = [1, 1.5, 2]
+    var next = speeds[0]
+    for (var i = 0; i < speeds.length; i++) {
+      if (speeds[i] === speed) { next = speeds[(i + 1) % speeds.length] }
+    }
+    setSpeed(next)
+    if (videoRef.current) { videoRef.current.playbackRate = next }
+    if (frameRef.current && frameRef.current.contentWindow) {
+      frameRef.current.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setPlaybackRate', args: [next] }), '*')
+    }
   }
 
   // the key listener below is set up only once, so it reads the latest close() from here
@@ -57,12 +84,12 @@ function VideoModal({ project, from, onClose }) {
   var player
   if (embed) {
     player = (
-      <iframe className="vm-media" src={embed} title={project.title + ' demo video'}
+      <iframe className="vm-media" ref={frameRef} src={embed} title={project.title + ' demo video'}
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen></iframe>
     )
   } else if (url) {
     player = (
-      <video className="vm-media" src={url} poster={project.cover} controls autoPlay playsInline preload="metadata"></video>
+      <video className="vm-media" ref={videoRef} src={url} poster={project.cover} controls autoPlay playsInline preload="metadata"></video>
     )
   } else {
     // no video yet: a little "loading" screen
@@ -88,6 +115,13 @@ function VideoModal({ project, from, onClose }) {
           <button className="vm-close" ref={closeBtn} onClick={close} aria-label="Close video" data-cursor="CLOSE">✕</button>
         </div>
         <div className="vm-screen">{player}</div>
+        {url ? (
+          <div className="vm-ctrls">
+            {!embed ? <button className="vm-ctrl" onClick={function () { skip(-10) }} aria-label="Go back 10 seconds">« 10s</button> : null}
+            {!embed ? <button className="vm-ctrl" onClick={function () { skip(10) }} aria-label="Skip forward 10 seconds">10s »</button> : null}
+            <button className="vm-ctrl vm-speed" onClick={nextSpeed} aria-label="Change playback speed">Speed {speed}x</button>
+          </div>
+        ) : null}
         <p className="vm-hint">Press Esc or click outside to close</p>
       </div>
     </div>,

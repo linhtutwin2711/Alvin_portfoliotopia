@@ -4,7 +4,7 @@ import { projects, openLink } from '../data.js'
 import { usePageTitle } from '../hooks.js'
 import VideoModal from '../components/VideoModal.jsx'
 
-var typeNames = { web: 'Web', uiux: 'UI/UX', devops: 'DevOps', robotics: 'Robotics' }
+var typeNames = { web: 'Web', uiux: 'UI/UX', devops: 'DevOps', robotics: 'Robotics', mobile: 'Mobile', design: 'Design' }
 
 // 1 -> "01"
 function pad(n) {
@@ -26,6 +26,8 @@ function ProjectBody({ id, showMessage }) {
   // previous and next project
   var prev = projects[(p.id - 2 + projects.length) % projects.length]
   var next = projects[p.id % projects.length]
+  // a design project has no demo video, so hide the video parts for it
+  var showVideo = p.video || p.type !== 'design'
 
   // the thin line at the top that fills as you scroll down the page
   useEffect(function () {
@@ -64,6 +66,11 @@ function ProjectBody({ id, showMessage }) {
     } else {
       openLink('repo', showMessage)
     }
+  }
+
+  // a design project has no demo video, so clicking its disc tells the visitor that
+  function noVideo() {
+    showMessage('Sorry, a demo video is not available for Designing projects.')
   }
 
   // open the video; the pop-up grows out of the spot you clicked
@@ -131,25 +138,28 @@ function ProjectBody({ id, showMessage }) {
           <div className="pdx-chips">{chips}</div>
 
           <div className="buttons">
-            <button className="btn" onClick={openRepo}>GitHub repo</button>
-            <button className="btn-watch" onClick={openVideo} data-cursor="PLAY">
-              <span className="bw-icon"><i></i></span>
-              <span className="bw-text"><b>Watch the demo</b><small>{p.video ? 'Play the video' : 'Video coming soon'}</small></span>
-            </button>
+            {p.repo || p.type !== 'design' ? <button className="btn" onClick={openRepo}>GitHub repo</button> : null}
+            {p.demo ? <button className="btn" onClick={function () { window.open(p.demo, '_blank') }}>Live demo</button> : null}
+            {showVideo ? (
+              <button className="btn-watch" onClick={openVideo} data-cursor="PLAY">
+                <span className="bw-icon"><i></i></span>
+                <span className="bw-text"><b>Watch the demo</b><small>{p.video ? 'Play the video' : 'Video coming soon'}</small></span>
+              </button>
+            ) : null}
           </div>
         </div>
 
         <div className="pdx-stage">
-          <button className="pdx-disc" onClick={openVideo} data-cursor="PLAY" aria-label={'Watch the ' + p.title + ' demo video'}>
+          <button className="pdx-disc" onClick={showVideo ? openVideo : noVideo} data-cursor={showVideo ? 'PLAY' : undefined} aria-label={showVideo ? 'Watch the ' + p.title + ' demo video' : p.title}>
             <span className={'disc-face pdx-face ' + p.color + (p.cover ? ' has-cover' : '')} style={p.cover ? { backgroundImage: 'url(' + p.cover + ')' } : null}></span>
             <span className="disc-hole"></span>
-            <span className="pdx-play"><i></i></span>
+            {showVideo ? <span className="pdx-play"><i></i></span> : null}
             <span className="pdx-label">{p.code}</span>
             <svg className="ring" viewBox="0 0 100 100" aria-hidden="true">
               <path pathLength="1" d="M52 3 C80 1 98 22 97 50 C96 79 74 98 47 97 C20 96 3 76 4 49 C5 22 26 5 54 4 C60 3.5 64 4 67 6" />
             </svg>
           </button>
-          <span className="pdx-hint" aria-hidden="true">▶ click the disc to watch</span>
+          {showVideo ? <span className="pdx-hint" aria-hidden="true">▶ click the disc to watch</span> : null}
         </div>
 
         <span className="pdx-scroll">scroll ↓</span>

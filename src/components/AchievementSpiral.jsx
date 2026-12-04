@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { reduceMotion } from '../utils.js'
 import { pushJourney } from '../journey.js'
 
@@ -37,6 +38,7 @@ function AchievementSpiral({ items, paused, onOpen }) {
   var pausedNow = useRef(false)
   var spent = useRef(0)        // how much you have scrolled (forward is plus, back is minus)
   var [focus, setFocus] = useState(0)
+  var [peek, setPeek] = useState(null)   // the card under the mouse: which one, and where to show its details
 
   // how many cards sit on one full turn of the spiral (we repeat the list to have enough)
   var per = items.length
@@ -200,6 +202,23 @@ function AchievementSpiral({ items, paused, onOpen }) {
     onOpen(slot % per, box.left + box.width / 2, box.top + box.height / 2)
   }
 
+  // pointing at a card shows what is inside it, so you do not have to click it first
+  function enterCard(e) {
+    if (moved.current || dragging.current !== null) { return }
+    var box = e.currentTarget.getBoundingClientRect()
+    var slot = parseInt(e.currentTarget.getAttribute('data-index'))
+    var width = 300
+    var height = 190
+    var left = clamp(box.left + box.width / 2 - width / 2, 12, window.innerWidth - width - 12)
+    var top = box.bottom + 14
+    // no room below the card? then show it above
+    if (top + height > window.innerHeight - 12) { top = Math.max(12, box.top - height - 14) }
+    setPeek({ index: slot % per, left: left, top: top })
+  }
+  function leaveCard() {
+    setPeek(null)
+  }
+
   var cards = []
   for (var i = 0; i < slots; i++) {
     var item = items[i % per]
@@ -209,7 +228,7 @@ function AchievementSpiral({ items, paused, onOpen }) {
     cards.push(
       <button className={cls} key={i} data-index={i} data-cursor="OPEN"
         aria-label={item.title + ' (open)'}
-        onClick={clickCard}>
+        onClick={clickCard} onMouseEnter={enterCard} onMouseLeave={leaveCard} onFocus={enterCard} onBlur={leaveCard}>
         {item.photos.length > 0 ? (
           <img className="sp-photo" src={item.photos[0].src} alt="" draggable="false" />
         ) : (
@@ -226,6 +245,25 @@ function AchievementSpiral({ items, paused, onOpen }) {
   }
 
   var cur = items[focus % per]
+
+  var peekBox = null
+  if (peek !== null && !paused) {
+    var hot = items[peek.index]
+    var hotState = 'Earned'
+    if (hot.state === 'now') { hotState = 'In progress' }
+    if (hot.state === 'locked') { hotState = 'Not unlocked yet' }
+    peekBox = createPortal(
+      <div className={'sp-peek ' + hot.color} style={{ left: peek.left + 'px', top: peek.top + 'px' }} key={peek.index}>
+        <span className="sp-peek-tag">{hot.type} · {hotState}</span>
+        <b>{hot.title}</b>
+        <span className="sp-peek-text">{hot.text}</span>
+        {hot.photos.length > 0 ? <span className="sp-peek-meta">{hot.photos.length} photos inside</span> : null}
+        <span className="sp-peek-go">Click to open <span>→</span></span>
+      </div>,
+      document.body
+    )
+  }
+
   return (
     <div className="sp-stage" ref={stage}>
       <div className="sp-scene">{cards}</div>
@@ -234,6 +272,7 @@ function AchievementSpiral({ items, paused, onOpen }) {
         <span className={'sp-swatch ' + cur.color}></span>
         {cur.title}
       </div>
+      {peekBox}
     </div>
   )
 }

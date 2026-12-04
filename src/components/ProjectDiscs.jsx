@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { Link, useNavigate } from 'react-router-dom'
 import { pushJourney } from '../journey.js'
 
-var typeNames = { web: 'Web', uiux: 'UI/UX', devops: 'DevOps', robotics: 'Robotics' }
+var typeNames = { web: 'Web', uiux: 'UI/UX', devops: 'DevOps', robotics: 'Robotics', mobile: 'Mobile', design: 'Design' }
 
 // keep a number between 0 and the last disc
 function clamp(n, max) {
@@ -17,6 +17,7 @@ function clamp(n, max) {
 function ProjectDiscs({ list }) {
   var navigate = useNavigate()
   var [active, setActive] = useState(0)
+  var [hover, setHover] = useState(null)   // the disc under the mouse (its info shows without clicking)
   var stage = useRef(null)
   var track = useRef(null)
   var target = useRef(0)      // where the discs are heading (can be 2.4 = between discs)
@@ -165,6 +166,14 @@ function ProjectDiscs({ list }) {
     }
   }
 
+  // pointing at a disc shows its info, so you do not have to click it first
+  function enterDisc(e) {
+    setHover(parseInt(e.currentTarget.getAttribute('data-index')))
+  }
+  function leaveDisc() {
+    setHover(null)
+  }
+
   var discs = []
   for (var i = 0; i < list.length; i++) {
     var p = list[i]
@@ -187,7 +196,8 @@ function ProjectDiscs({ list }) {
     discs.push(
       <button className={cls} key={p.id} data-cursor={cursorWord}
         aria-label={p.title + (d === 0 ? ' (open project)' : ' (show project)')}
-        data-index={i} onClick={clickDisc}>
+        data-index={i} onClick={clickDisc}
+        onMouseEnter={enterDisc} onMouseLeave={leaveDisc} onFocus={enterDisc} onBlur={leaveDisc}>
         <span className={faceClass} style={faceStyle}>
           <span className="disc-label">{p.code}</span>
         </span>
@@ -201,7 +211,7 @@ function ProjectDiscs({ list }) {
     )
   }
 
-  var cur = list[active]
+  var cur = list[hover !== null ? hover : active]
   var links = [
     <Link key="open" to={'/projects/' + cur.id} data-cursor="OPEN">Open project</Link>
   ]
